@@ -1,0 +1,11 @@
+lab = {
+  node        = "pve-example"
+  template_id = 9000
+  first_id    = 9100
+  datastore   = "example-store"
+  bridge      = "vmbr99"
+  subnet      = "192.0.2.0/24"
+  gateway     = "192.0.2.1"
+  resolver    = "192.0.2.2"
+  public_key  = "~/.ssh/lab_ed25519.pub"
+}

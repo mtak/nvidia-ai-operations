@@ -2,11 +2,11 @@
 
 For experienced Linux and platform engineers new to HPC. The goal is to explain scheduling decisions, operate a shared cluster and recover service independently. Prioritize administration over submission syntax.
 
-**28 hours including 19 hours 15 minutes of practical work (69%).** Minutes include review and assessment. Allow extra time for host preparation, unattended builds, remediation and portfolio polish. Follow the rows in order. Each ID maps to an [assessment](competency-matrix.md).
+**28 hours 30 minutes including 19 hours 40 minutes of practical work (69%).** Minutes include review and assessment. Allow extra time for host preparation, unattended builds, remediation and portfolio polish. Follow the rows in order. Each ID maps to an [assessment](competency-matrix.md).
 
 | ID | Topic and scope | Total min | Lab min | Handoff |
 |---|---|---:|---:|---|
-| 01 | Architecture, RPC paths, state ownership, Mesos and Kubernetes comparisons | 90 | 60 | Four VMs, Terraform inventory and communication diagram |
+| [01](modules/01-architecture/README.md) | Architecture, RPC paths, state ownership, Mesos and Kubernetes comparisons | 120 | 85 | Four VMs, Terraform inventory and communication diagram |
 | 02 | Upstream packaging, plugins, MUNGE, native auth comparison, static vs configless operation | 120 | 90 | Ansible deployment and first two-node job |
 | 03 | Registration, topology, partition overlap, features, weights, drain and health checks | 120 | 90 | Third worker and maintenance runbook |
 | 04 | Allocations, steps, arrays, dependencies, signals, requeue, MPI and PMIx | 90 | 60 | Reusable workloads and process trace |
@@ -23,7 +23,7 @@ For experienced Linux and platform engineers new to HPC. The goal is to explain 
 
 ## Delivery decisions
 
-Supply reusable infrastructure scaffolding for 01, build automation for 02, prepared recovery fixtures for 12 and a pinned CPU container for 13. If these are unavailable, budget preparation separately. Module 13 combines container execution and distributed training in one exercise. Extend it if troubleshooting needs more time.
+Module 01 includes [PVE 9 scaffolding](modules/01-architecture/infra/) and allows 30 extra minutes for independent verification and diagnosis compared with the initial pilot estimate. Supply build automation for 02, prepared recovery fixtures for 12 and a pinned CPU container for 13. If these are unavailable, budget preparation separately. Module 13 combines container execution and distributed training in one exercise. Extend it if troubleshooting needs more time.
 
 ## Practical examination
 

@@ -1,0 +1,24 @@
+---
+- name: Compare guest observations with inventory
+  hosts: all
+  gather_facts: false
+  tasks:
+    - name: Check IPv4 NSS results from this guest
+      ansible.builtin.command:
+        argv: [getent, ahostsv4, "{{ item }}"]
+      loop: "{{ groups['all'] | sort }}"
+      register: lookup_result
+      changed_when: false
+      failed_when: >-
+        lookup_result.rc != 0 or
+        (lookup_result.stdout_lines | map('split') | map('first') | unique | list)
+        != [hostvars[item].ansible_host]
+
+    - name: Check guest identity and unified hierarchy
+      ansible.builtin.shell: |
+        set -eu
+        test "$(hostname -s)" = "{{ inventory_hostname }}"
+        test "$(hostname -f)" = "{{ inventory_hostname }}.slurm.example.test"
+        test "$(stat -fc %T /sys/fs/cgroup)" = cgroup2fs
+        test "$(getconf _NPROCESSORS_ONLN)" = "{{ 4 if 'compute' in group_names else 2 }}"
+      changed_when: false

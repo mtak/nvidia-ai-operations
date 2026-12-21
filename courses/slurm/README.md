@@ -1,6 +1,6 @@
 # Slurm administration
 
-**Status — framework published.** Module 01 is the next lesson to develop. No lab procedures have been validated on Proxmox yet.
+**Available — [01 · Architecture and HPC Fundamentals](modules/01-architecture/README.md)** (2 hours). Source-reviewed with offline checks. Proxmox and live Slurm validation remain pending. Modules 02–14 are planned.
 
 1. Read the [syllabus](syllabus.md) and [competency matrix](competency-matrix.md).
 2. Check [prerequisites](prerequisites.md) and the [lab architecture](lab-architecture.md) before provisioning.

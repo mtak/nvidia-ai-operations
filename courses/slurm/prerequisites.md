@@ -2,6 +2,10 @@
 
 Assume Linux administration, SSH, networking and infrastructure automation experience. No previous Slurm, GPU, BCM or Kubernetes installation is required.
 
+## Equivalent manual path
+
+The scaffold below uses four VMs. For a manually managed lab accept a private image and drift record, console access and the same inventory groups. System containers may host controller and submission services. Keep compute on VMs. Check shared host time for containers. Apply provider, cloud-init and Terraform checks only when relevant. Retain open operational gates for independent verification in 02.
+
 ## Before Module 01
 
 - [ ] Reserve the initial four guests in the [capacity plan](lab-architecture.md) and a disposable network. Confirm console access and a deletion boundary for lab resources.
@@ -28,7 +32,7 @@ Confirm distinct names, consistent addresses, synchronized clocks, expected gues
 
 ## Before dependent modules
 
-- **02** — Target upstream Slurm 26.11.1 on Debian 13. Recheck release advisories and [version guidance](references.md) before building. Prepare an isolated package build environment, MUNGE, a shared private authentication key and consistent service identities. Record a manifest of package versions, hashes and plugins.
+- **02** — Start on Debian 13 with matching archive packages. Reserve upstream 26.11.1 for a separate disposable builder. Recheck release advisories and [version guidance](references.md) before building. Prepare an isolated package build environment, MUNGE, a shared private authentication key and consistent service identities. Record a manifest of package versions, hashes and plugins.
 - **04** — Verify the MPI implementation and available Slurm launch plugins together. Stage matching binaries on every worker.
 - **06–09** — Prepare test identities, disposable accounting data, cgroup v2 and bounded resource stressors. Use synthetic resource names that clearly identify simulation.
 - **10–12** — Reserve storage, a backup destination outside the guests being restored, monitoring capacity and an isolated restore network. Prepare a supported source and target release pair.

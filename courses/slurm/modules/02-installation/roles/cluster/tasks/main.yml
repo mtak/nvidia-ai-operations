@@ -1,0 +1,36 @@
+---
+- name: Select service by inventory role
+  ansible.builtin.set_fact:
+    is_controller: "{{ 'controller' in group_names }}"
+    daemon_name: "{{ 'slurmctld' if 'controller' in group_names else 'slurmd' }}"
+
+- name: Install only the required daemon
+  ansible.builtin.apt:
+    name: "{{ daemon_name }}={{ slurm_revision }}"
+    state: present
+    policy_rc_d: 101
+    fail_on_autoremove: true
+  register: package_result
+
+- name: Protect persistent state or local spool
+  ansible.builtin.file:
+    path: "{{ '/var/lib/slurm/checkpoint' if is_controller else '/var/spool/slurm/worker' }}"
+    state: directory
+    owner: "{{ 'slurm' if is_controller else 'root' }}"
+    group: "{{ 'slurm' if is_controller else 'root' }}"
+    mode: "{{ '0700' if is_controller else '0755' }}"
+
+- name: Start or refresh changed service on a quiescent lab
+  ansible.builtin.systemd_service:
+    name: "{{ daemon_name }}"
+    enabled: true
+    state: "{{ 'restarted' if static_config.changed or package_result.changed or realm.changed else 'started' }}"
+
+- name: Wait for controller RPC readiness
+  ansible.builtin.command: scontrol show partition cpu
+  register: partition_probe
+  retries: 10
+  delay: 2
+  until: partition_probe.rc == 0
+  changed_when: false
+  when: is_controller

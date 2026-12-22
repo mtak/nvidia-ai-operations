@@ -1,0 +1,49 @@
+---
+- name: Configure authenticated clients
+  hosts: controller:submit:compute
+  become: true
+  any_errors_fatal: true
+  vars_files: [lab.yml]
+  pre_tasks:
+    - name: Require Debian 13 systemd and the expected role boundary
+      ansible.builtin.assert:
+        that:
+          - ansible_facts.distribution == 'Debian'
+          - ansible_facts.distribution_major_version == '13'
+          - ansible_facts.service_mgr == 'systemd'
+          - ansible_facts.hostname == inventory_hostname
+          - group_names | intersect(['controller','submit','compute']) | length == 1
+          - groups.controller == ['ctl01']
+          - groups.submit == ['login01']
+          - groups.compute | sort == ['cpu01','cpu02']
+          - lab_key is match('^/')
+    - name: Check protected key on management host without reading its contents
+      ansible.builtin.stat:
+        path: "{{ lab_key }}"
+        get_checksum: false
+        get_mime: false
+      delegate_to: localhost
+      become: false
+      run_once: true
+      register: key_status
+      no_log: true
+    - name: Require this lab's private regular key file
+      ansible.builtin.assert:
+        that:
+          - key_status.stat.isreg | default(false)
+          - key_status.stat.size == 1024
+          - key_status.stat.mode in ['0400', '0600']
+  roles: [identity]
+
+- name: Bring up the controller before workers
+  hosts: controller
+  become: true
+  any_errors_fatal: true
+  vars_files: [lab.yml]
+  roles: [cluster]
+
+- name: Register workers
+  hosts: compute
+  become: true
+  vars_files: [lab.yml]
+  roles: [cluster]

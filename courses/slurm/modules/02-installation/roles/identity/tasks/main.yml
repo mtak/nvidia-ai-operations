@@ -1,0 +1,82 @@
+---
+- name: Reject conflicting existing account mappings before modifying hosts
+  ansible.builtin.shell: |
+    set -eu
+    for db in passwd group; do
+      for query in "$account" "$number"; do
+        row=$(getent "$db" "$query") || { test "$?" = 2 && continue; exit 1; }
+        test "$(echo "$row" | cut -d: -f1,3)" = "$account:$number"
+        if test "$db" = passwd; then
+          test "$(echo "$row" | cut -d: -f4)" = "$number"
+        fi
+      done
+    done
+  environment:
+    account: "{{ item.name }}"
+    number: "{{ item.id | string }}"
+  loop: &accounts
+    - {name: slurm, id: "{{ service_id }}", system: true}
+    - {name: labjob, id: "{{ workload_id }}", system: false}
+  changed_when: false
+
+- name: Reserve groups
+  ansible.builtin.group:
+    name: "{{ item.name }}"
+    gid: "{{ item.id }}"
+    system: "{{ item.system }}"
+  loop: *accounts
+
+- name: Reserve users
+  ansible.builtin.user:
+    name: "{{ item.name }}"
+    uid: "{{ item.id }}"
+    group: "{{ item.name }}"
+    system: "{{ item.system }}"
+    create_home: "{{ not item.system }}"
+    home: "{{ '/nonexistent' if item.system else '/home/labjob' }}"
+    shell: "{{ '/usr/sbin/nologin' if item.system else '/bin/bash' }}"
+  loop: *accounts
+
+- name: Install clients without starting package services
+  ansible.builtin.apt:
+    name:
+      - munge
+      - "slurm-client={{ slurm_revision }}"
+      - "slurm-wlm-basic-plugins={{ slurm_revision }}"
+    state: present
+    policy_rc_d: 101
+    fail_on_autoremove: true
+
+- name: Install private realm key
+  ansible.builtin.copy:
+    src: "{{ lab_key }}"
+    dest: /etc/munge/munge.key
+    owner: munge
+    group: munge
+    mode: '0400'
+  register: realm
+  no_log: true
+  diff: false
+
+- name: Activate credentials
+  ansible.builtin.systemd_service:
+    name: munge
+    enabled: true
+    state: "{{ 'restarted' if realm.changed else 'started' }}"
+
+- name: Ensure static configuration directory
+  ansible.builtin.file:
+    path: /etc/slurm
+    state: directory
+    mode: '0755'
+    owner: root
+    group: root
+
+- name: Install one reviewed configuration
+  ansible.builtin.copy:
+    src: "{{ playbook_dir }}/slurm.conf"
+    dest: /etc/slurm/slurm.conf
+    owner: root
+    group: root
+    mode: '0644'
+  register: static_config

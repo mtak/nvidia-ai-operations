@@ -1,6 +1,6 @@
 # Source and version guide
 
-Planning baseline, 21 December 2026. Recheck the selected release before each lab. Online manuals can advance beyond the pinned build. Verify defaults and flags in the installed manual pages and matching source distribution. Record the source section, release, verification date and lab result in each lesson.
+Planning baseline, 22 December 2026. [Module 02](modules/02-installation/references.md) uses Debian packages for running services. Record the deployed revision at each handoff and reconcile release-specific features before later labs. Recheck the selected release before each lab. Online manuals can advance beyond the pinned build. Verify defaults and flags in the installed manual pages and matching source distribution. Record the source section, release, verification date and lab result in each lesson.
 
 | Build | Planning series | Source |
 |---|---|---|

@@ -1,6 +1,6 @@
 # Proxmox lab architecture
 
-Use one isolated VM network and fictional names under `slurm.example.test`. Keep actual addressing, inventory and Terraform state outside Git. Terraform owns VM lifecycle and cloud-init bootstrap. Ansible owns guest configuration, package distribution, services and validation.
+Use one isolated VM network and fictional names under `slurm.example.test`. Keep actual addressing, inventory and Terraform state outside Git. In the scaffold Terraform owns VM lifecycle and cloud-init bootstrap. A manual alternative uses the same inventory groups, a private resource manifest and a clean replacement image. System containers can host ctl01 and login01 if service isolation permits. Retain VMs for worker kernel experiments. Ansible owns guest configuration, package distribution, services and validation.
 
 | Introduced | Hosts | vCPU each | RAM GiB each | Disk GiB each | Role |
 |---|---|---:|---:|---:|---|

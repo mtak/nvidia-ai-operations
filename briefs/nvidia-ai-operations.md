@@ -239,7 +239,7 @@ Develop a dedicated, comprehensive Slurm administration course covering deployme
 
 This is the first planned independent learning project because it requires neither BCM access nor specialized GPU hardware.
 
-Estimated initial commitment: 20–30 hours.
+The revised Slurm syllabus budgets 32 hours 30 minutes plus environment preparation and retests.
 
 ### Subproject B — NVIDIA BCM
 

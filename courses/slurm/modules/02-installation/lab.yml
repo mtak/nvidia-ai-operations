@@ -1,0 +1,5 @@
+---
+service_id: 640
+workload_id: 2100
+lab_key: "{{ lookup('env', 'M02_KEY') }}"
+slurm_revision: "24.11.5-4"

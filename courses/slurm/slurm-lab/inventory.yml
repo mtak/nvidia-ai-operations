@@ -1,0 +1,15 @@
+---
+all:
+  children:
+    controller:
+      hosts:
+        ctl01:
+    submit:
+      hosts:
+        login01:
+    compute:
+      hosts:
+        cpu01:
+        cpu02:
+  vars:
+    ansible_python_interpreter: /usr/bin/python3

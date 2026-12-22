@@ -1,5 +1,7 @@
 # 01 · Follow one job across the cluster
 
+Use this as a reference during the orientation and the live experiments in 02 and 04. Discuss the core model first; return to process, socket and state details when examining real jobs. The examples describe a future cluster, not a required simulation.
+
 A scientist submits a two-node training run, closes the laptop and returns to an empty queue. There is no output on the login host. Did the job fail? To answer, separate four events that an orchestrator view can easily collapse into “running” — admission, resource allocation, process launch and application progress.
 
 ## What the scheduler buys you
@@ -124,4 +126,4 @@ In a Mesos resource-offer design a framework scheduler decides how to consume of
 
 For a conventional Kubernetes Deployment, a controller maintains replicas and the scheduler binds individual Pods. A two-node Slurm allocation reserves a coordinated resource shape before launch. Losing one participant can invalidate the entire computation. Requeue policy may permit another attempt, but only the application can define a usable restart point. Kubernetes batch extensions can provide coordinated scheduling too. Compare the configured controller contracts before drawing conclusions.
 
-**Prediction before provisioning.** Assume both workers accept management connections and only one can reach a listener on the batch host. Sketch the last event you could still prove at each endpoint. Identify one observation that would distinguish a launch failure from an application collective stall. Save the sketch for revision after the lab.
+**Prediction before live deployment.** Predict where the batch script and each explicit step execute, how many tasks and CPUs are requested, and where output appears. Revisit these predictions with actual job IDs, process trees and output in 02 and 04. For the incident, distinguish a Slurm launch or callback failure from an application collective stall using observations at both endpoints. No diagram or socket simulation is required.

@@ -4,12 +4,12 @@ Planning baseline, 21 December 2026. Recheck the selected release before each la
 
 | Build | Planning series | Source |
 |---|---|---|
-| Primary upstream target | 26.11.1 | [SchedMD releases](https://github.com/SchedMD/slurm/releases) |
+| Upstream reference baseline | 26.11.1 | [SchedMD releases](https://github.com/SchedMD/slurm/releases) |
 | Upgrade rehearsal candidate | 26.05.x | [Compatibility and upgrade order](https://slurm.schedmd.com/upgrades.html) |
 | Debian 13 archive | 24.11.5 series | [Debian packages](https://packages.debian.org/trixie/slurm-wlm) |
 | Ubuntu 26.04 archive | 25.11.2 series | [Ubuntu packages](https://packages.ubuntu.com/resolute/slurm-wlm) |
 
-Check local candidates with `apt-cache policy slurm-wlm`. Compare installed packages and daemon versions across hosts. Keep distribution and upstream experiments in separate images. Confirm build options before depending on optional plugins.
+Check local candidates with `apt-cache policy slurm-wlm`. Compare installed packages and daemon versions across hosts. A compatible distribution build is acceptable for the first live cluster after checking support, advisories and required plugins; verify behavior with that build's own manuals. Keep distribution and upstream experiments in separate images or use a reviewed supported upgrade path. Do not mix builds casually. Where a feature differs or is unavailable, record the gap and validate it on a suitable build before claiming coverage. Confirm build options before depending on optional plugins.
 
 ## Reading by module
 

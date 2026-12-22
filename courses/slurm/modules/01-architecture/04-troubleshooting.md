@@ -1,21 +1,16 @@
-# 04 · One worker fails readiness
+# 04 · Live Slurm incident (collect in Module 02; revisit in 04 if needed)
 
-**15 minutes.** Original incident for competency 01. Use a disposable faulted copy when available. Otherwise request staged observations from the instructor and record a simulation. An interview alone cannot earn the independent VM diagnosis.
+Use an isolated disposable Slurm deployment or clone with a verified healthy baseline. The instructor supplies a private original fault, selected for the installed build, with no protected jobs or shared production dependencies. Do not use a generic Python listener failure as the incident.
 
 ## Ticket
 
-Following routine image maintenance, the management inventory reaches all four guests. Remote Python runs on each. A peer check initiated on cpu02 fails before the expected marker arrives. A control run from cpu01 to the same intended destination passed during the same window. No Slurm services have been installed. The release manager wants to know whether both workers may proceed to deployment.
-
-Protect the healthy guests and preserve evidence on the suspect worker. The approved change window covers one reversible correction on the affected lab component. No global access changes, rebuilds, mass restarts or changes to shared infrastructure. Escalate a repair beyond that boundary.
+Following maintenance, both compute hosts are accessible over SSH. A fresh two-worker Slurm job no longer runs correctly, while a comparable healthy control demonstrates that at least one path still works. The release manager needs a safe deployment decision. The instructor supplies actual job state and symptoms, without revealing the fault.
 
 ## Investigation contract
 
-| Stage | Required submission |
-|---|---|
-| Before requesting output | Draw the relevant path and rank at least three competing causes. For each give the state owner, predicted observation and a result that would lower its rank. |
-| Evidence round | Request a specific command or observation, host and user. Explain how it separates the two leading causes. Include a comparable healthy control and record timing. |
-| Decision | Identify the last confirmed success and first demonstrated failure. Explain why the management result and peer result can coexist. State remaining uncertainty. |
-| Repair | Propose the smallest change, scope, rollback trigger and reversal. Obtain instructor review before changing the faulted copy. |
-| Verification | Repeat the original failing operation and control under equivalent conditions. Check all four guests, access, drift and listener cleanup. Give one durable prevention check and its owner. |
+1. Identify the last successful Slurm event and first suspect boundary. Name competing plausible causes, the responsible components and a test that would distinguish them.
+2. Collect version-matched Slurm evidence at the relevant endpoints: controller and worker state, actual configuration, daemon logs, authentication, process or socket observations as appropriate. Compare with a healthy control. Do not assume SSH connectivity proves Slurm readiness.
+3. Propose the smallest reversible repair, its scope and rollback trigger. Obtain review before changing the faulted lab. No disabling authentication, broad access changes, clearing state, blanket restarts or wholesale rebuilds to hide the failure.
+4. Repeat the previously failing job and healthy control under comparable conditions; confirm correct application output, node readiness and state cleanup. Explain prevention. Restore the disposable fixture if required.
 
-If the instructor supplies observations, ask for one evidence round at a time. Never manufacture missing output. In a VM exercise preserve the healthy baseline outside the faulted copy and restore the copy to its approved checkpoint after review. Submit sanitized before/after evidence and a deployment decision. Fault setup and diagnosis remain private.
+Supply a short causal explanation and selected sanitized before/after evidence. A staged discussion can help prepare but does not pass the live diagnosis gate. If practical diagnosis was deferred, perform a different real incident in 04 before closing competency 01. Fault setup, diagnosis and learner results remain private.

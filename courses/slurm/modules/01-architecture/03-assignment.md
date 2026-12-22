@@ -1,17 +1,20 @@
-# 03 · Move the launch client
+# 03 · Live architecture evidence (collect in Modules 02 and 04)
 
-**20 minutes, independent.** Keep the four VMs and the same two-node grant. Change one constraint. The operator now invokes the two-node step from a shell that remains on login01 inside an existing allocation. Produce a change review for the team responsible for traffic policy.
+This is the independent evidence plan for competency 01. Do not attempt it on a cluster without Slurm. The timed exercises belong to 02 and 04. No exhaustive endpoint matrix, separate diagram or generic socket experiment is required.
 
-## Scope
+## In 02 — first real job
 
-Preserve management access, DNS, time and the clean infrastructure plan. Treat any unrelated listener as protected. Use read-only inspection and bounded, unprivileged TCP probes on these guests. Remove temporary listeners. Do not install Slurm, change firewall policy, run network scans or alter the image.
+After guided deployment, independently submit a changed two-worker batch workload. Predict placement, task count, CPU request and output location; verify using real job IDs, step and node records, output and process observations. Explain which components own allocation, task launch and local execution. Inspect effective settings and relevant listening sockets rather than assuming defaults. Identify one observation that distinguishes transport success from authentication or application success. Repeat with a changed resource shape and explain any pending reason or rejection.
 
-## Acceptance tests
+## In 04 — move the real launch client
 
-1. Draw the original submission through batch completion from memory. Overlay the changed launch on a separate diagram starting from the existing allocation. Label processes, grant authority, step and task boundaries, traffic direction and output destinations. Identify what can remain unchanged.
-2. Build an endpoint matrix for the changed case. For each required exchange identify initiator, listener, name-resolution context, state owner, one discriminating test and one false inference. Separate control, task I/O and application data.
-3. Independently demonstrate the changed callback paths from both workers. Supply a bounded negative control, restoration evidence and proof that management access survived. Explain what remains unverified until real jobs run.
-4. Predict the impact of losing the submitting terminal in the two cases. State assumptions about which process owns the session. Do not disconnect a real workload to test this.
-5. Demonstrate unchanged VM ownership, all four readiness checks and no remaining test listener. Identify any single points of failure shared by both designs.
+Within an existing two-worker allocation, compare a batch script's distributed step with an interactive step whose actual launch client remains on the login host. Independently:
 
-Submit sanitized diagrams, a source/destination/result table, selected command summaries and a short go/no-go decision. Mark each claim **observed on VM**, **modelled** or **deferred**. Keep the actual inventory private. No solution is supplied.
+- Predict the number and placement of batch commands, tasks and CPUs; verify with distinct host/task output and live allocation/step information. Demonstrate that sequential steps reuse a grant.
+- Observe the process tree and actual client/worker connections during a bounded live step; distinguish submission/step authorization, launch, callback, application data and completion. Provide the initiator, listener and state owner for the observed paths and one limit of each inference. Compare the client location in the two cases.
+- Compare captured stdout to a file opened by a remote task on its own filesystem. Explain termination or disconnect consequences in each mode using stated process-lifetime assumptions. Demonstrate a failed step and compare step and batch status.
+- Demonstrate a real two-host MPI or equivalent rank-based workload as required by 04; distinguish successful task launch from useful collective progress.
+- Demonstrate real successful step callbacks from both workers, a bounded negative launch/callback case and restoration, with management access preserved. Reuse the private incident evidence if it covers this boundary; otherwise use a separate isolated test with an instructor-reviewed reversible fault. Do not disturb live protected workloads or change shared infrastructure.
+- Show a fresh successful job after the independent incident in [04-troubleshooting.md](04-troubleshooting.md); keep that incident evidence separate from guided tests.
+
+Use bounded disposable jobs; do not cut access to protected workloads. Cancel any test jobs or allocations left over, remove temporary workload files and verify node availability. Submit concise reasoning and selected sanitized command/log summaries, not a report for its own sake. Label observed live Slurm evidence, model reasoning and deferred checks separately. No solution is supplied.

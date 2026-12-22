@@ -10,6 +10,6 @@ Levels follow the program brief. 0 unstudied, 1 understands, 2 explains, 3 perfo
 | Gap ID | Competency | Observation | Missing evidence | Remediation | Changed retest scenario | Result and date |
 |---|---|---|---|---|---|---|
 
-For 01–13 require the [practical criteria](competency-matrix.md) and 80% theory for progression. At 70–79% assign focused follow-up, below 70% revisit the mechanism. Retest failed skills under different conditions. Apply the [exam rubric](syllabus.md) separately for 14.
+For 01–13 require the [practical criteria](competency-matrix.md) and 80% theory for progression. Exception for orientation 01 only: a healthy baseline allows entry into 02–04 while 01 is pending, specifically to collect its [live evidence](modules/01-architecture/05-assessment.md). Close all 01 gates and achieve 80% before 05. Mark earlier simulations or formative checks separately; they do not earn live Slurm credit. Existing generic infrastructure evidence can satisfy readiness without repeating it. At 70–79% assign focused follow-up, below 70% revisit the mechanism. Retest failed skills under different conditions. Apply the [exam rubric](syllabus.md) separately for 14.
 
 At session close record the last healthy checkpoint, next module, open gaps and any changes needed in the next lesson. Share a sanitized summary when resuming.

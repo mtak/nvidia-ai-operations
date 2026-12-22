@@ -4,8 +4,8 @@ Use these as acceptance tests for the [syllabus](syllabus.md). Each row requires
 
 | ID | Independent test | Evidence required to pass |
 |---|---|---|
-| 01 | Trace submission and a subsequent remote step. Diagnose an SSH-reachable worker with a broken prerequisite. | Distinguish controller, worker and step responsibilities. Identify endpoints, state owner and a test for each suspected dependency. |
-| 02 | Replace one worker from a clean image. | Cross-node authentication, registration, a job spanning both workers and an unchanged second Ansible run. Explain package and plugin compatibility. |
+| 01 | During 02 and 04, independently trace real batch and interactive jobs and diagnose a Slurm-specific fault on an SSH-reachable worker. | Correlate job/step IDs, actual process placement, task/CPU counts, I/O destinations, listener/connection direction and controller/worker state. Show fault, discriminating test, minimal fix and successful fresh job. Explain state ownership and limitations. Close all [01 gates](modules/01-architecture/05-assessment.md) before 05. |
+| 02 | Deploy and independently replace one worker from a clean image (rebuild guest configuration, not necessarily hypervisor provisioning). | Cross-node authentication, registration, a job spanning both workers and an unchanged second Ansible run. Explain package and plugin compatibility, static/configless and authentication choices. |
 | 03 | Maintain a busy node and resolve a registration discrepancy. | Existing work completes, new work avoids the drained node and a new constrained job succeeds after repair. |
 | 04 | Compare sbatch, salloc and srun. Trace a failed step, cancellation and dependency. | Correlate job and step IDs, output and exit status. Demonstrate MPI ranks on two hosts. |
 | 05 | Predict a pending reason and vary one resource or time constraint. | Explain idle capacity, show backfill without delaying the protected job and verify a reservation boundary. |

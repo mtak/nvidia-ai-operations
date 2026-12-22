@@ -8,7 +8,7 @@ Build, operate and recover a multi-node Slurm cluster independently. Explain why
 
 ## Lab and pacing
 
-Plan 20–30 hours with 60–70% hands-on work. Use isolated Debian or Ubuntu VMs on Proxmox with a controller, accounting service and three compute nodes. Start with CPU-only workloads and no dependency on NVIDIA Base Command Manager. Use Terraform and Ansible to rebuild the lab. Keep hardware-dependent validation separate from simulations.
+Plan 20–30 hours with 60–70% hands-on work. Reuse healthy isolated Debian or Ubuntu guests on Proxmox; use full VMs for compute isolation labs and optionally containers for controller/login roles, subject to service compatibility. Start with two CPU workers, then add the third and accounting service as needed. No dependency on NVIDIA Base Command Manager. Prefer Ansible for repeatable Slurm configuration; Terraform provisioning is optional when a suitable lab exists. Keep hardware-dependent validation separate from simulations.
 
 ## Proposed sequence
 
@@ -25,7 +25,7 @@ Plan 20–30 hours with 60–70% hands-on work. Use isolated Debian or Ubuntu VM
 
 ## Teaching and assessment
 
-For each module, provide objectives, time estimate, version-matched [SchedMD documentation](https://slurm.schedmd.com/), a guided lab, an independent assignment, a fault to diagnose and explicit pass criteria. Review commands, logs and reasoning before presenting a solution. Track completion, evidence, remaining gaps and retest results.
+Start with a short architectural orientation, then get a real two-worker cluster running early. Teach theory alongside live operations: predict, execute, inspect, explain, then change a constraint or diagnose a fault. For each operational module, provide objectives, time estimate, version-matched [SchedMD documentation](https://slurm.schedmd.com/), guided and independent live exercises, a meaningful fault and explicit pass criteria. Accept concise oral explanations and selected evidence rather than mandatory matrices, diagrams or repetitive write-ups. Skip generic exercises when prerequisites are already verified. Record deferred architecture evidence and close it during live deployment and job-lifecycle exercises. Review commands, logs and reasoning before presenting a solution. Track completion, evidence, remaining gaps and retest results.
 
 Finish with a broken-cluster practical exam. Supply symptoms without revealing the faults. Require the learner to diagnose root causes, restore service, demonstrate correct scheduling and accounting with fresh jobs, and document prevention. Retest any failed competency on a different scenario.
 

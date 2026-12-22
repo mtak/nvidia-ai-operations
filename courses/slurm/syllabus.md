@@ -2,14 +2,14 @@
 
 For experienced Linux and platform engineers new to HPC. The goal is to explain scheduling decisions, operate a shared cluster and recover service independently. Prioritize administration over submission syntax.
 
-**28 hours 30 minutes including 19 hours 40 minutes of practical work (69%).** Minutes include review and assessment. Allow extra time for host preparation, unattended builds, remediation and portfolio polish. Follow the rows in order. Each ID maps to an [assessment](competency-matrix.md).
+**28 hours 30 minutes including 19 hours 35 minutes of practical work (69%).** Minutes include review and assessment. Allow extra time for host preparation, unattended builds, remediation and portfolio polish. Follow the rows in order. Each ID maps to an [assessment](competency-matrix.md).
 
 | ID | Topic and scope | Total min | Lab min | Handoff |
 |---|---|---:|---:|---|
-| [01](modules/01-architecture/README.md) | Architecture, RPC paths, state ownership, Mesos and Kubernetes comparisons | 120 | 85 | Four VMs, Terraform inventory and communication diagram |
-| 02 | Upstream packaging, plugins, MUNGE, native auth comparison, static vs configless operation | 120 | 90 | Ansible deployment and first two-node job |
+| [01](modules/01-architecture/README.md) | Brief orientation: HPC placement, jobs/steps/tasks, daemon ownership and RPC paths | 30 | 0 | Existing healthy lab; live architecture gates scheduled in 02 and 04 |
+| 02 | Deploy real Slurm: packages and plugins, MUNGE, native auth comparison, static vs configless, registration, first job and live RPC diagnosis | 180 | 145 | Working two-worker cluster, repeatable Ansible deployment, live architecture/diagnosis evidence |
 | 03 | Registration, topology, partition overlap, features, weights, drain and health checks | 120 | 90 | Third worker and maintenance runbook |
-| 04 | Allocations, steps, arrays, dependencies, signals, requeue, MPI and PMIx | 90 | 60 | Reusable workloads and process trace |
+| 04 | Allocations, steps, arrays, dependencies, signals, requeue, MPI and PMIx; live batch/interactive placement and I/O retest | 120 | 85 | Reusable workloads, process trace and closed competency 01 gates |
 | 05 | Main scheduler, backfill, consumable TRES, fragmentation, reservations and time limits | 120 | 75 | Before/after scheduling experiment |
 | 06 | MariaDB, SlurmDBD, associations, enforcement, reporting, buffering and retention | 120 | 75 | Accounting service and usage report |
 | 07 | Multifactor priority, Fair Tree, decay, billing, QoS limits and preemption | 150 | 90 | Three-tenant policy and contention tests |
@@ -23,7 +23,11 @@ For experienced Linux and platform engineers new to HPC. The goal is to explain 
 
 ## Delivery decisions
 
-Module 01 includes [PVE 9 scaffolding](modules/01-architecture/infra/) and allows 30 extra minutes for independent verification and diagnosis compared with the initial pilot estimate. Supply build automation for 02, prepared recovery fixtures for 12 and a pinned CPU container for 13. If these are unavailable, budget preparation separately. Module 13 combines container execution and distributed training in one exercise. Extend it if troubleshooting needs more time.
+Treat 01 as orientation and 02 as the first operational module. The [live evidence plan](modules/01-architecture/03-assignment.md) and [incident](modules/01-architecture/04-troubleshooting.md) carry the architecture competencies forward; finish 01's [assessment](modules/01-architecture/05-assessment.md) by the end of 04. This is sequencing, not a waiver: the practical gates must pass and the theory score must reach 80%. Entry to 02–04 is allowed with 01 pending only to collect this evidence; do not progress to 05 with 01 unresolved.
+
+Use a short readiness check on existing isolated guests. [PVE 9 scaffolding](modules/01-architecture/02-guided-lab.md) is optional for learners who need it. Provide a pinned, compatible package path and configuration automation for 02, prepared recovery fixtures for 12 and a pinned CPU container for 13. Budget unattended builds separately. Prefer a suitable packaged build for initial deployment when it supports the required features; evaluate upstream compatibility and upgrade practice explicitly rather than mixing versions or spending the first live session on a nonessential build. Extend 13 if troubleshooting needs more time.
+
+Instructors should introduce the minimum theory needed for the next operation, inspect real output with the learner, and use changed live cases to test independence. Prefer operational evidence over exhaustive diagrams, matrices or generic infrastructure demonstrations.
 
 ## Practical examination
 

@@ -1,6 +1,6 @@
 # Proxmox lab architecture
 
-Use one isolated VM network and fictional names under `slurm.example.test`. Keep actual addressing, inventory and Terraform state outside Git. Terraform owns VM lifecycle and cloud-init bootstrap. Ansible owns guest configuration, package distribution, services and validation.
+Use one isolated lab network and fictional examples under `slurm.example.test`. Keep actual addressing, inventory and Terraform state outside Git. Reuse existing healthy guests. Full VMs are preferred for workers, particularly cgroup, topology and failure exercises; controller/login containers are acceptable if the required services, persistent state and network behavior work. If using Terraform, it owns VM lifecycle and cloud-init bootstrap. Ansible owns repeatable Slurm guest configuration, package distribution, services and validation. Container clock readiness is checked at the host boundary; do not treat shared-kernel observations as independent VM or hardware tests.
 
 | Introduced | Hosts | vCPU each | RAM GiB each | Disk GiB each | Role |
 |---|---|---:|---:|---:|---|
@@ -12,7 +12,7 @@ Use one isolated VM network and fictional names under `slurm.example.test`. Keep
 | 10 | storage01 | 2 | 2 | 40 | NFSv4 and optional lightweight monitoring |
 | 12 | ctl02 | 2 | 2 | 16 | Backup slurmctld |
 
-Start at 12 vCPU, 12 GiB RAM and 80 GiB disk. Full allocation is 22 vCPU, 23 GiB RAM and 184 GiB disk. Reserve additional space for snapshots, build artifacts and recovery clones. Stage clones sequentially if capacity is tight.
+Suggested sizing starts at 12 vCPU, 12 GiB RAM and 80 GiB disk; smaller controller/login guests may be used if service capacity is adequate. The full suggested allocation is 22 vCPU, 23 GiB RAM and 184 GiB disk. Reserve additional space for snapshots, build artifacts and recovery clones. Stage clones sequentially if capacity is tight.
 
 ```mermaid
 flowchart TD

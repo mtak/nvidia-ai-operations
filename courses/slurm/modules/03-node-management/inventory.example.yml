@@ -1,0 +1,15 @@
+all:
+  vars:
+    ansible_user: labadmin
+  children:
+    controller:
+      hosts:
+        ctl01: {ansible_host: 192.0.2.10}
+    submit:
+      hosts:
+        login01: {ansible_host: 192.0.2.11}
+    compute:
+      hosts:
+        cpu01: {ansible_host: 192.0.2.12}
+        cpu02: {ansible_host: 192.0.2.13}
+        cpu03: {ansible_host: 192.0.2.14}

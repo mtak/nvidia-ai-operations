@@ -7,12 +7,12 @@ Use one isolated VM network and fictional names under `slurm.example.test`. Keep
 | 01 | ctl01 | 2 | 2 | 16 | Primary slurmctld from 02 |
 | 01 | login01 | 2 | 2 | 16 | Submission and client tools |
 | 01 | cpu01, cpu02 | 4 | 4 | 24 | slurmd and per-step slurmstepd |
-| 03 | cpu03 | 4 | 4 | 24 | Heterogeneous scheduling cases |
+| 03 | cpu03 | 2 | 4 | 24 | Heterogeneous scheduling cases |
 | 06 | db01 | 2 | 3 | 24 | SlurmDBD and local MariaDB |
 | 10 | storage01 | 2 | 2 | 40 | NFSv4 and optional lightweight monitoring |
 | 12 | ctl02 | 2 | 2 | 16 | Backup slurmctld |
 
-Start at 12 vCPU, 12 GiB RAM and 80 GiB disk. Full allocation is 22 vCPU, 23 GiB RAM and 184 GiB disk. Reserve additional space for snapshots, build artifacts and recovery clones. Stage clones sequentially if capacity is tight.
+Start at 12 vCPU, 12 GiB RAM and 80 GiB disk. Full allocation is 20 vCPU, 23 GiB RAM and 184 GiB disk. Reserve additional space for snapshots, build artifacts and recovery clones. Stage clones sequentially if capacity is tight.
 
 ```mermaid
 flowchart TD

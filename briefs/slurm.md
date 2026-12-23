@@ -8,7 +8,7 @@ Build, operate and recover a multi-node Slurm cluster independently. Explain why
 
 ## Lab and pacing
 
-Plan 32 hours 30 minutes with approximately 71% hands-on work. Use isolated Debian or Ubuntu VMs on Proxmox with a controller, accounting service and three compute nodes. Start with CPU-only workloads and no dependency on NVIDIA Base Command Manager. Use Ansible with either the Terraform scaffold or a documented manual guest lifecycle. Keep hardware-dependent validation separate from simulations.
+Plan 34 hours 30 minutes with approximately 71% hands-on work. Use isolated Debian or Ubuntu VMs on Proxmox with a controller, accounting service and three compute nodes. Start with CPU-only workloads and no dependency on NVIDIA Base Command Manager. Use Ansible with either the Terraform scaffold or a documented manual guest lifecycle. Keep hardware-dependent validation separate from simulations.
 
 ## Proposed sequence
 

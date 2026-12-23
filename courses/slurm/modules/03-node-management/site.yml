@@ -1,0 +1,148 @@
+---
+- name: Extend a quiet static lab during a submission freeze
+  hosts: controller:compute:submit
+  become: true
+  any_errors_fatal: true
+  vars_files: [../02-installation/lab.yml]
+  tasks:
+    - name: Require explicit package revision and full inventory
+      ansible.builtin.assert:
+        that:
+          - groups.controller == ['ctl01']
+          - groups.submit == ['login01']
+          - groups.compute | sort == ['cpu01','cpu02','cpu03']
+          - ansible_play_hosts_all | sort == ['cpu01','cpu02','cpu03','ctl01','login01']
+          - group_names | intersect(['controller','submit','compute']) | length == 1
+          - ansible_facts.hostname == inventory_hostname
+          - ansible_facts.distribution == 'Debian'
+          - ansible_facts.distribution_major_version == '13'
+          - ansible_facts.service_mgr == 'systemd'
+          - slurm_revision is match('^24[.]11[.]5-')
+          - lab_key is match('^/')
+          - freeze_confirmed | default(false) | bool
+
+    - name: Check existing package set or new worker candidates
+      ansible.builtin.shell: |
+        set -eu
+        for pkg in slurm-client slurm-wlm-basic-plugins {{ 'slurmctld' if inventory_hostname == 'ctl01' else 'slurmd' if inventory_hostname in groups.compute else '' }}; do
+          if v=$(dpkg-query -W -f='${Version}' "$pkg" 2>/dev/null); then
+            test "$v" = "$REV"
+          else
+            test "$(hostname -s)" = cpu03
+            apt-cache show "$pkg=$REV" | grep -Fx "Version: $REV"
+          fi
+        done
+      environment:
+        REV: "{{ slurm_revision }}"
+      changed_when: false
+
+    - name: Check existing realm key locally
+      ansible.builtin.stat:
+        path: "{{ lab_key }}"
+        get_checksum: false
+        get_mime: false
+      delegate_to: localhost
+      become: false
+      run_once: true
+      register: keyfile
+      no_log: true
+
+    - name: Require protected regular key
+      ansible.builtin.assert:
+        that:
+          - keyfile.stat.isreg | default(false)
+          - keyfile.stat.mode in ['0400','0600']
+          - keyfile.stat.size == 1024
+
+    - name: Refuse queued or active work
+      ansible.builtin.command: squeue -a -h
+      changed_when: false
+      register: queue
+      failed_when: queue.rc != 0 or queue.stdout != ''
+      when: inventory_hostname == 'ctl01'
+
+    - name: Bootstrap only the additional worker with the existing realm
+      ansible.builtin.import_role:
+        name: "{{ playbook_dir }}/../02-installation/roles/identity"
+      when: inventory_hostname == 'cpu03'
+
+    - name: Install worker without starting it
+      ansible.builtin.apt:
+        name: "slurmd={{ slurm_revision }}"
+        state: present
+        policy_rc_d: 101
+        fail_on_autoremove: true
+      when: inventory_hostname == 'cpu03'
+
+    - name: Inspect guest topology before changing existing hosts
+      ansible.builtin.command: /usr/sbin/slurmd -C
+      changed_when: false
+      register: hardware
+      when: inventory_hostname in groups.compute
+
+    - name: Check the guest contract
+      vars:
+        cores: "{{ 2 if inventory_hostname == 'cpu03' else 4 }}"
+      ansible.builtin.assert:
+        that:
+          - "('CPUs=' ~ cores ~ ' ') in hardware.stdout"
+          - "'Boards=1 ' in hardware.stdout"
+          - "'SocketsPerBoard=1 ' in hardware.stdout or 'Sockets=1 ' in hardware.stdout"
+          - "('CoresPerSocket=' ~ cores ~ ' ') in hardware.stdout"
+          - "'ThreadsPerCore=1' in hardware.stdout"
+          - "hardware.stdout.split('RealMemory=')[1].split()[0] | int >= 3500"
+      when: inventory_hostname in groups.compute
+
+    - name: Install bounded check before activating the setting
+      ansible.builtin.copy:
+        src: health.sh
+        dest: /usr/local/sbin/m03-health
+        owner: root
+        group: root
+        mode: '0755'
+      when: inventory_hostname in groups.compute
+
+    - name: Parse candidate with the local Slurm client and distribute
+      ansible.builtin.copy:
+        src: slurm.conf
+        dest: /etc/slurm/slurm.conf
+        owner: root
+        group: root
+        mode: '0644'
+        validate: /usr/bin/env SLURM_CONF=%s /usr/bin/scontrol show config
+      when: inventory_hostname != 'cpu03'
+
+    - name: Load the new static node table on a quiet cluster
+      ansible.builtin.systemd_service:
+        name: slurmctld
+        state: restarted
+      when: inventory_hostname == 'ctl01'
+
+    - name: Require controller recognition before starting workers
+      ansible.builtin.command: scontrol show node cpu03
+      register: ready
+      retries: 12
+      delay: 2
+      until: ready.rc == 0
+      changed_when: false
+      when: inventory_hostname == 'ctl01'
+
+    - name: Refresh existing workers and force fresh registrations
+      ansible.builtin.systemd_service:
+        name: slurmd
+        state: restarted
+      when: inventory_hostname in ['cpu01','cpu02']
+
+    - name: Configure spool and start new worker
+      ansible.builtin.import_role:
+        name: "{{ playbook_dir }}/../02-installation/roles/cluster"
+      when: inventory_hostname == 'cpu03'
+
+    - name: Place workload check on submit host
+      ansible.builtin.copy:
+        src: verify.sh
+        dest: /usr/local/bin/m03-verify
+        owner: root
+        group: root
+        mode: '0755'
+      when: inventory_hostname == 'login01'

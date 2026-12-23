@@ -2,13 +2,13 @@
 
 For experienced Linux and platform engineers new to HPC. The goal is to explain scheduling decisions, operate a shared cluster and recover service independently. Prioritize administration over submission syntax.
 
-**32 hours 30 minutes including 23 hours 10 minutes of practical work (71%).** Minutes include review and assessment. Allow extra time for host preparation, unattended builds, remediation and portfolio polish. Follow the rows in order. Each ID maps to an [assessment](competency-matrix.md).
+**34 hours 30 minutes including 24 hours 40 minutes of practical work (71%).** Minutes include review and assessment. Allow extra time for host preparation, unattended builds, remediation and portfolio polish. Follow the rows in order. Each ID maps to an [assessment](competency-matrix.md).
 
 | ID | Topic and scope | Total min | Lab min | Handoff |
 |---|---|---:|---:|---|
 | [01](modules/01-architecture/README.md) | Architecture, RPC paths, state ownership, Mesos and Kubernetes comparisons | 120 | 85 | Four guests, inventory and communication diagram |
 | [02](modules/02-installation/README.md) | Debian deployment, MUNGE, two launch paths, configless, native auth review and separate upstream build | 360 | 300 | Static Ansible cluster, independent worker replacement and incident evidence |
-| 03 | Registration, topology, partition overlap, features, weights, drain and health checks | 120 | 90 | Third worker and maintenance runbook |
+| [03](modules/03-node-management/README.md) | Registration, topology, partition overlap, features, weights, drain and health checks | 240 | 180 | Third worker and maintenance runbook |
 | 04 | Allocations, steps, arrays, dependencies, signals, requeue, MPI and PMIx | 90 | 60 | Reusable workloads and process trace |
 | 05 | Main scheduler, backfill, consumable TRES, fragmentation, reservations and time limits | 120 | 75 | Before/after scheduling experiment |
 | 06 | MariaDB, SlurmDBD, associations, enforcement, reporting, buffering and retention | 120 | 75 | Accounting service and usage report |
@@ -23,7 +23,7 @@ For experienced Linux and platform engineers new to HPC. The goal is to explain 
 
 ## Delivery decisions
 
-Module 01 includes [PVE 9 scaffolding](modules/01-architecture/infra/) and allows 30 extra minutes for independent verification and diagnosis compared with the initial pilot estimate. Module 02 adds four hours for live traces, configuration experiments, automation and independent recovery. Use the supplied isolated builder script. Supply prepared recovery fixtures for 12 and a pinned CPU container for 13. If these are unavailable, budget preparation separately. Module 13 combines container execution and distributed training in one exercise. Extend it if troubleshooting needs more time.
+Module 01 includes [PVE 9 scaffolding](modules/01-architecture/infra/) and allows 30 extra minutes for independent verification and diagnosis compared with the initial pilot estimate. Module 02 adds four hours for live traces, configuration experiments, automation and independent recovery. Use the supplied isolated builder script. Module 03 adds two hours for controlled registration failure, maintenance and independent recovery. Supply prepared recovery fixtures for 12 and a pinned CPU container for 13. If these are unavailable, budget preparation separately. Module 13 combines container execution and distributed training in one exercise. Extend it if troubleshooting needs more time.
 
 ## Practical examination
 
